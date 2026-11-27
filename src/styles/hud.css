@@ -1,0 +1,77 @@
+.hud-reticle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(103, 221, 245, 0.42);
+  position: relative;
+}
+
+.hud-reticle::before,
+.hud-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(103, 221, 245, 0.65);
+}
+
+.hud-reticle::before {
+  width: 8px;
+  height: 1px;
+  top: 50%;
+  left: -12px;
+  transform: translateY(-50%);
+  box-shadow: 48px 0 0 rgba(103, 221, 245, 0.65);
+}
+
+.hud-reticle::after {
+  width: 1px;
+  height: 8px;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  box-shadow: 0 48px 0 rgba(103, 221, 245, 0.65);
+}
+
+/* Cockpit Optical Canopy Visor Overlay */
+.cockpit-frame {
+  background:
+    radial-gradient(ellipse 86% 78% at 50% 50%, transparent 68%, rgba(5, 7, 12, 0.52) 92%, rgba(5, 7, 12, 0.92) 100%);
+}
+
+.cockpit-strut-left,
+.cockpit-strut-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9vw;
+  max-width: 120px;
+  pointer-events: none;
+}
+
+.cockpit-strut-left {
+  left: 0;
+  border-right: 1px solid rgba(103, 221, 245, 0.14);
+  background: linear-gradient(90deg, rgba(5, 7, 12, 0.72), transparent);
+  clip-path: polygon(0 0, 100% 14%, 52% 50%, 100% 86%, 0 100%);
+}
+
+.cockpit-strut-right {
+  right: 0;
+  border-left: 1px solid rgba(103, 221, 245, 0.14);
+  background: linear-gradient(270deg, rgba(5, 7, 12, 0.72), transparent);
+  clip-path: polygon(100% 0, 0 14%, 48% 50%, 0 86%, 100% 100%);
+}
+
+.hud-scan-pulse-ring {
+  animation: astra-scan-ripple 1.6s ease-out infinite;
+}
+
+@keyframes astra-scan-ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}

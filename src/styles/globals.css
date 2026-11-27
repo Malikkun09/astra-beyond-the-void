@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --astra-space: #05070C;
+  --astra-navy: #091525;
+  --astra-blue-dark: #10243B;
+  --astra-cyan: #67DDF5;
+  --astra-aurora: #4B8CFF;
+  --astra-white: #EAF3FA;
+  --astra-violet: #A69BFF;
+  --astra-amber: #FFBE69;
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--astra-space);
+  color: var(--astra-white);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision frosted aerospace panel */
+.astra-panel {
+  background: linear-gradient(155deg, rgba(9, 21, 37, 0.84) 0%, rgba(5, 7, 12, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(103, 221, 245, 0.12);
+}
+
+.astra-hud-card {
+  background: rgba(9, 21, 37, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(103, 221, 245, 0.2);
+  border-radius: 5px;
+}
+
+/* On LOW preset, omit compositor backdrop-filter readbacks over the WebGL canvas */
+html[data-quality='low'] .astra-panel,
+html[data-quality='low'] .astra-hud-card,
+html[data-quality='low'] .menu-nav-item {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: rgba(9, 21, 37, 0.86);
+}
+
+.astra-btn-primary {
+  background: linear-gradient(135deg, rgba(103, 221, 245, 0.22), rgba(75, 140, 255, 0.26));
+  border: 1px solid rgba(103, 221, 245, 0.62);
+  color: var(--astra-white);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.astra-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(103, 221, 245, 0.34), rgba(75, 140, 255, 0.36));
+  border-color: var(--astra-cyan);
+}
+
+.astra-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.astra-btn-ghost {
+  background: rgba(16, 36, 59, 0.42);
+  border: 1px solid rgba(103, 221, 245, 0.2);
+  color: rgba(234, 243, 250, 0.88);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.astra-btn-ghost:hover:not(:disabled) {
+  background: rgba(16, 36, 59, 0.78);
+  border-color: rgba(103, 221, 245, 0.5);
+  color: var(--astra-white);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--astra-cyan);
+  outline-offset: 2px;
+}
+
+/* Custom sleek range sliders */
+input[type='range'].astra-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(103, 221, 245, 0.2);
+  cursor: pointer;
+}
+
+input[type='range'].astra-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--astra-cyan);
+  border: 2px solid var(--astra-space);
+  box-shadow: 0 0 10px rgba(103, 221, 245, 0.65);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 7, 12, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(103, 221, 245, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(103, 221, 245, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
